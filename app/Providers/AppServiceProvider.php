@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Produit;
+use App\Policies\ProduitPolicy;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Schema::defaultStringLength(191);
+    }
+    protected $policies = [
+        Produit::class => ProduitPolicy::class,
+    ];
+
+    public const HOME = '/redirect-after-login';
+}
